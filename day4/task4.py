@@ -54,4 +54,40 @@ def task4():
         # 4135 low
         # 8135 low
 
-task4()
+def task42():
+
+    count = 0
+    data = ""
+
+    print(sys.argv)
+    with open(sys.argv[1]) as file:
+        for line in file:
+            data = data + line.rstrip()
+
+        print(data)
+        charsfound = []
+
+        for c in data:
+            if c != "?" and c not in charsfound:
+                charsfound.append(c)
+        if len(charsfound) == 0:
+            count = count + 1
+            print("?","is valid")
+
+        print(charsfound)
+
+        chars = ''.join(charsfound)
+        perms = sequence(chars)
+
+        for _ in range(100000000000):
+                check = ''.join(next(perms))
+                print("check:",check)
+                if isvalid(check,data):
+                    print(check,"is valid")
+                    count = count + len(check)
+                    break
+
+        print(count)
+
+
+task42()
